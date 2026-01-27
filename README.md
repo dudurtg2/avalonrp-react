@@ -10,7 +10,7 @@ npm run dev
 
 ## Rotas
 - `/` Início
-- `/receitas` Receitas & Crafting
+- `/guias` Receitas & Crafting
 
 ## Imagens
 As imagens fornecidas estão em:

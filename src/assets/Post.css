@@ -1,0 +1,210 @@
+/* Container principal do Card */
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+.post-card {
+    display: flex;
+    gap: 24px;
+    /* Espaço entre a imagem e o texto */
+    background-color: transparent;
+    /* Ou uma cor de fundo escura se preferir */
+    margin-bottom: 40px;
+    align-items: flex-start;
+    /* Alinha o topo da imagem com o topo do texto */
+}
+
+.post-card-vertical {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 24px;
+    /* Espaço entre a imagem e o texto */
+    background-color: transparent;
+    /* Ou uma cor de fundo escura se preferir */
+    margin-bottom: 40px;
+    align-items: flex-start;
+    /* Alinha o topo da imagem com o topo do texto */
+}
+
+/* Wrapper da imagem para garantir proporção */
+.post-image-wrapper {
+    flex-shrink: 0;
+    /* Impede a imagem de esmagar */
+    width: 500px;
+    /* Largura fixa da imagem (ajuste conforme necessário) */
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    /* Cantos arredondados */
+
+}
+
+
+
+.post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Garante que a imagem preencha o espaço sem distorcer */
+    transition: transform 0.3s ease;
+}
+
+.post-image-vertical:hover {
+    transform: scale(0.95);
+}
+
+.post-image-vertical {
+    width: 500px;
+    height: 280px;
+    border-radius: 12px;
+    object-fit: cover;
+    /* Garante que a imagem preencha o espaço sem distorcer */
+    transition: transform 0.3s ease;
+    margin-bottom: 12px;
+}
+
+/* Efeito de zoom leve ao passar o mouse na imagem */
+.post-card:hover .post-image {
+    transform: scale(1.05);
+}
+
+/* Área de Texto */
+.post-content {
+    flex: 1;
+    /* Ocupa o resto do espaço disponível */
+    transform: translateY(-10%);
+    display: flex;
+    flex-direction: column;
+    
+    
+   
+}
+
+/* Título */
+.post-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+/* Linha do Subtítulo e Data */
+.post-meta {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.post-category {
+    color: #fa3434;
+    /* Laranja/Amarelo igual da imagem */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.post-divider,
+.post-date {
+    color: #667;
+    
+    font-weight: 400;
+}
+
+.post-description-vertical {
+    color: #667;
+    /* Cinza claro para leitura */
+    font-size: 1.175rem;
+    line-height: 1.5;
+    margin-bottom: 5px;
+    margin-top: 1px;
+
+    /* Limita o texto a 3 linhas e coloca "..." (opcional) */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Texto descritivo */
+.post-description {
+    color: #667;
+    /* Cinza claro para leitura */
+    font-size: 1.275rem;
+    line-height: 1.4;
+    margin-bottom: 5px;
+    margin-top: 1px;
+
+    /* Limita o texto a 3 linhas e coloca "..." (opcional) */
+    display: -webkit-box;
+    -webkit-line-clamp: 13;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Botão (opcional, estilizado para ser discreto) */
+.post-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    width: fit-content;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.post-button:hover {
+    opacity: 1;
+    color: #be2a2a;
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .post-card {
+        flex-direction: column;
+        /* Empilha um em cima do outro */
+        gap: 16px;
+    }
+
+    .post-image-wrapper {
+        width: 100%;
+        /* Imagem ocupa a largura toda no mobile */
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+
+    .post-description {
+        color: #667;
+        /* Cinza claro para leitura */
+        font-size: 1.275rem;
+        line-height: 1.5;
+        margin-bottom: 5px;
+        margin-top: 1px;
+        text-align: center;
+        /* Limita o texto a 3 linhas e coloca "..." (opcional) */
+        display: -webkit-box;
+        -webkit-line-clamp: 13;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .post-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .post-meta {
+
+        justify-content: center;
+
+    }
+
+}

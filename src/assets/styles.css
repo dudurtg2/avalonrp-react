@@ -1,0 +1,836 @@
+:root {
+  --bg: #0b0b0f;
+  --bg2: #10101a;
+  --text: rgba(255, 255, 255, 0.90);
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  background: #000000;
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(5, 5, 7, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.35));
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+}
+
+.nav-link {
+  font-size: 14px;
+
+  font-weight: 800;
+  /* Texto bem grosso como na imagem */
+  font-family: sans-serif;
+  padding: 12px 14px;
+  border-radius: 8px;
+
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background-color: #D92828;
+}
+
+.nav-link--active {
+  color: var(--text);
+  background-color: #D92828;
+}
+
+.recipe-img-alt {
+  max-width: 100%;
+  height: 512px;
+  image-rendering: pixelated;
+  /* perfeito p/ estilo minecraft */
+}
+
+.hero {
+  padding-top: 130px;
+  padding-bottom: 70px;
+}
+
+.hero-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.hero-title {
+  width: min(720px, 100%);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.55));
+
+
+}
+
+.tagline {
+  margin: 14px 0 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 160ms ease;
+  user-select: none;
+}
+
+.recipe-img-wrap {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recipe-img {
+  max-width: 100%;
+  height: 240px;
+  image-rendering: pixelated;
+  /* perfeito p/ estilo minecraft */
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-primary {
+  border-color: rgba(255, 43, 106, 0.35);
+  background: linear-gradient(135deg, rgba(255, 43, 106, 0.20), rgba(247, 183, 51, 0.10));
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.hero-logo {
+  width: 88px;
+  height: 88px;
+  image-rendering: pixelated;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-card-text h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.hero-card-text p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.hero-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.hero-panel h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.hero-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* Container para centralizar o topo */
+.hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+  /* Espaço entre o título e o resto do conteúdo */
+}
+
+/* Estilo da Imagem Grande do Título */
+.hero-title-large {
+  max-width: 100%;
+  width: 1250px;
+  /* Ajuste este valor para o tamanho desejado (ex: 800px) */
+  height: auto;
+  display: block;
+  margin-bottom: 16px;
+  /* Opcional: Filtro para dar destaque se o fundo for escuro */
+  drop-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Tagline centralizada */
+.tagline {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Ajustes para o conteúdo abaixo do título */
+.hero-content-centered {
+  display: flex;
+  flex-direction: column;
+  /* Ou row, se quiser lado a lado */
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  /* Centraliza o bloco todo */
+}
+
+.hero-logo-small {
+  width: 64px;
+  /* Logo menorzinha dentro do card */
+  height: auto;
+}
+
+.section {
+  padding: 70px 0;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Container que segura a logo e o texto */
+.footer-right {
+  display: flex;
+  /* Coloca os itens lado a lado */
+  align-items: center;
+  /* Centraliza verticalmente (o texto fica no meio da altura da logo) */
+  gap: 16px;
+  /* Espaço entre a logo e o texto */
+  text-align: left;
+  /* Garante que o texto fique alinhado à esquerda */
+
+}
+
+/* Tamanho da Logo */
+.footer-logo {
+  width: 48px;
+  /* Ajuste o tamanho conforme necessário */
+  height: auto;
+  object-fit: contain;
+}
+
+/* Título (Avalon Roleplay) */
+.footer-info strong {
+  display: block;
+  /* Garante que fique em uma linha própria */
+  font-size: 1.1rem;
+  color: #fff;
+  /* Cor do título */
+  margin-bottom: 4px;
+  /* Espacinho entre o título e o subtítulo */
+}
+
+/* Subtítulo (Descrição) */
+.footer-info p {
+  margin: 0;
+  /* Remove margens padrão que atrapalham */
+  font-size: 0.9rem;
+  color: #aaa;
+  /* Cor mais apagada para o subtítulo */
+  line-height: 1.3;
+  max-width: 700px;
+  /* Opcional: impede que o texto fique muito comprido */
+}
+
+.hero-Title-text {
+  color: #ffffff;
+  font-family: 'Minecraft', monospace;
+  /* Mantendo a consistência */
+  text-align: center;
+  margin: 0 0 -14px;
+}
+
+.hero-SubTitle-text {
+  color: #667;
+  padding-bottom: 50px;
+  font-family: 'Minecraft', monospace;
+  /* Mantendo a consistência */
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28px;
+  margin: 0 0 12px;
+  letter-spacing: 0.2px;
+}
+
+.section-text {
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.callout {
+  margin-top: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255, 43, 106, 0.14), rgba(247, 183, 51, 0.08));
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.callout h3 {
+  margin: 0 0 6px;
+}
+
+.callout p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.page {
+  padding-top: 76px;
+}
+
+.page-hero {
+  padding: 40px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(900px 350px at 50% 15%, rgba(255, 43, 106, 0.16), transparent 60%);
+}
+
+.page-hero-postagens {
+  padding: 40px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(900px 350px at 50% 15%, rgba(255, 43, 106, 0.16), transparent 60%);
+}
+
+.page-hero-inner {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  width: 220px;
+  image-rendering: pixelated;
+
+}
+
+.page-heading {
+  margin: 0;
+  font-size: 28px;
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 70ch;
+  line-height: 1.6;
+}
+
+.recipe-cat {
+  margin-top: 22px;
+}
+
+.recipe-cat-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.hint {
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.footer {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.footer-inner {
+  padding: 24px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-left p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 70ch;
+  line-height: 1.6;
+}
+
+
+
+.footer-link {
+  color: var(--muted);
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.footer-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 0;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 920px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilo base para ambos os botões */
+.btn-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-weight: 800;
+  /* Texto bem grosso como na imagem */
+  font-family: sans-serif;
+  cursor: pointer;
+
+
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* Sombra suave */
+}
+
+.btn-play:hover {
+
+  filter: brightness(1.5);
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+
+
+}
+
+/* Define a animação de giro */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.post-content-home {
+  flex: 1;
+  /* Ocupa o resto do espaço disponível */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título */
+.post-title-home {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.post-image-home {
+  flex-shrink: 0;
+  /* Impede a imagem de esmagar */
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(30%);
+  overflow: hidden;
+  border-radius: 12px;
+  /* Cantos arredondados */
+
+}
+
+.post-description-home {
+  color: #667;
+  /* Cinza claro para leitura */
+  font-size: 1.175rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+
+  margin-right: 123px;
+
+  /* Limita o texto a 3 linhas e coloca "..." (opcional) */
+  display: -webkit-box;
+  -webkit-line-clamp: 12;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-play:active {
+  transform: translateY(0);
+}
+
+.btn-postagem {
+  background-color: #D92828;
+  color: rgb(68, 10, 10);
+  padding: 0 24px;
+  height: 46px;
+  border-radius: 6px;
+  font-size: 16px;
+  width: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+}
+
+.btn-server {
+  background-color: #D92828;
+  color: rgb(68, 10, 10);
+  padding: 0 24px;
+  height: 46px;
+  border-radius: 6px;
+  font-size: 16px;
+  width: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-width: 280px;
+}
+
+.ip-text {
+  font-weight: 800;
+}
+
+.player-count {
+  padding: -20px 8px;
+  color: rgb(109, 9, 9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  font-size: 16px;
+  line-height: 16px;
+  cursor: pointer;
+
+}
+
+/* Remove o efeito de brilho extra apenas no Discord */
+
+/* Estilo Específico: Botão Discord (Azul e Quadrado) */
+.btn-discord {
+  background-color: #5865F2;
+  /* Cor oficial do Discord */
+  color: white;
+  width: 48px;
+  /* Quadrado */
+  height: 46px;
+  padding: 0;
+  border-radius: 8px;
+  /* Mesma curvatura do botão vermelho */
+  display: flex;
+  /* Garante que o ícone fique centralizado */
+}
+
+.btn-discord-postagem {
+  background-color: #5865F2;
+  /* Cor oficial do Discord (Blurple) */
+  color: white;
+
+  /* Layout Flexbox para alinhar ícone e texto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  /* Espaço entre o ícone e o texto */
+
+  /* Tamanho e forma */
+  padding: 12px 32px;
+  height: auto;
+  /* Deixa a altura se ajustar ao conteúdo */
+  min-height: 48px;
+  border-radius: 8px;
+  /* Cantos arredondados */
+
+  /* Texto */
+  font-size: 1rem;
+  font-weight: 800;
+  /* Texto grosso */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  /* Remove bordas padrão */
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Efeito ao passar o mouse */
+.btn-discord-postagem:hover {
+  background-color: #4752C4;
+  /* Um tom um pouco mais escuro do Discord */
+
+  box-shadow: 0 0px 12px rgba(88, 101, 242, 0.4);
+  /* Sombra colorida */
+}
+
+.post-image-wrapper-home {
+  flex-shrink: 0;
+  /* Impede a imagem de esmagar */
+  
+  overflow: hidden;
+  border-radius: 12px;
+  /* Cantos arredondados */
+
+}
+
+
+/* Efeito de clique */
+.btn-discord-postagem:active {
+  transform: translateY(0);
+}
+
+/* Ajuste fino no ícone para garantir que não estique */
+.discord-icon-svg {
+  flex-shrink: 0;
+}
+
+
+
+@media (max-width: 960px) {
+  .btn-discord-postagem {
+    padding: 12px 24px;
+    font-size: 0.8rem;
+  }
+
+  .post-content-home {
+    flex: 1;
+    /* Ocupa o resto do espaço disponível */
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  /* Título */
+  .post-title-home {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .post-description-home {
+    color: #667;
+    /* Cinza claro para leitura */
+    font-size: 1.175rem;
+    line-height: 1.5;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    /* Limita o texto a 3 linhas e coloca "..." (opcional) */
+    display: -webkit-box;
+    -webkit-line-clamp: 12;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-image-wrapper-home {
+    flex-shrink: 0;
+    /* Impede a imagem de esmagar */
+    transform: translateX(-10%);
+    overflow: hidden;
+    border-radius: 12px;
+    /* Cantos arredondados */
+
+  }
+
+}

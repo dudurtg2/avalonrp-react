@@ -1,132 +1,76 @@
-import title from "../assets/title.png";
-import logo from "../assets/logo.png";
-import { Link } from "react-router-dom";
+import title from "../assets/avalon_tittle.png";
+import biomas from "../assets/biomas.png";
+import Post from "../components/Post.jsx";
+import PostagemButton from "../components/PostagemButton.jsx";
+import TeamCarousel from "../components/TeamCarousel.jsx";
+import DiscordButton from "../components/DiscordButton.jsx";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="container hero-center">
+          <img className="hero-title-large" src={title} alt="Avalon Roleplay" />
+        </div>
+
+        <div className="container">
+          <h2 className="hero-Title-text">Avalon Roleplay</h2>
+          <p className="hero-SubTitle-text">
+            Fique por dentro com os últimos postagens e atualizações do servidor!
+          </p>
+        </div>
+
         <div className="container hero-grid">
-          <div className="hero-left">
-            <img className="hero-title" src={title} alt="Avalon Roleplay" />
-            <p className="tagline">
-              Uma nova era de Roleplay Medieval com sistemas únicos, economia viva e progressão real.
-            </p>
-
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="/#quem-somos">
-                Saiba mais
-              </a>
-              <Link className="btn btn-ghost" to="/receitas">
-                Ver Receitas & Crafting
-              </Link>
-            </div>
-
-            <div className="hero-badges">
-              <span className="badge">Medieval RP</span>
-              <span className="badge">Sistemas exclusivos</span>
-              <span className="badge">Progressão</span>
-            </div>
+          <div className="hero-card">
+            <Post
+              img={biomas}
+              link="/postagens/alpha1-0"
+              title="Abertura do Alpha do Servidor"
+              subtitle="ALPHA 1.0"
+              date="24/01/2026"
+              description="Este Alpha servirá como campo de provas para nossas novas máquinas e biomas. Aproveite para explorar o mundo e se divertir, mas lembre-se de nos dar seu feedback. Estamos focados especialmente no balanceamento do mapa (biomas e minérios), no funcionamento das máquinas e estruturas, além dos novos sistemas de teleporte e gestão de estoque."
+            />
           </div>
+        </div>
 
-          <div className="hero-right">
-            <div className="hero-card">
-              <img className="hero-logo" src={logo} alt="Logo do AvalonRP" />
-              <div className="hero-card-text">
-                <h2>Entre no reino</h2>
-                <p>
-                  Construa sua história: escolha uma profissão, crie alianças,
-                  negocie, conquiste e defenda território.
-                </p>
+        <div className="container">
+          <div className="hero-center">
+            <PostagemButton />
+          </div>
+        </div>
+
+        <TeamCarousel />
+
+        <div className="container hero-grid">
+          <div className="hero-card">
+            <article className="post-card">
+              <div className="post-image-wrapper-home">
+                <img
+                  src="https://i.giphy.com/RQycvDjOeSi1lJ4hvT.webp"
+                  className="post-image-home"
+                  alt="Discord"
+                />
               </div>
-            </div>
 
-            <div className="hero-panel">
-              <h3>Highlights</h3>
-              <ul>
-                <li>Crafts custom e balanceados</li>
-                <li>Itens raros e progressão por tier</li>
-                <li>Eventos e missões sazonais</li>
-              </ul>
-            </div>
+              <div className="post-content-home">
+                <h2 className="post-title-home">Vamos ser sociáveis!</h2>
+
+                <p className="post-description-home">
+                  Acreditamos que a comunicação é o coração de uma comunidade
+                  incrível. O Discord é o nosso ponto de encontro oficial para
+                  interagir diretamente com você, ouvir suas ideias e compartilhar
+                  novidades. Venha fazer parte da família e vamos construir essa
+                  história juntos!
+                </p>
+
+                <div>
+                  <DiscordButton />
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-
-      <main>
-        <section id="quem-somos" className="section">
-          <div className="container">
-            <h2 className="section-title">Quem somos</h2>
-            <p className="section-text">
-              O AvalonRP é um servidor focado em roleplay medieval, com sistemas
-              próprios e conteúdos que valorizam a imersão. A proposta é simples:
-              gameplay consistente, economia com propósito e crafting com valor.
-            </p>
-
-            <div className="grid-3">
-              <div className="card">
-                <h3>Imersão</h3>
-                <p>Regras claras, progressão coerente e conteúdo diegético.</p>
-              </div>
-              <div className="card">
-                <h3>Qualidade</h3>
-                <p>Balanceamento, performance e UX priorizados.</p>
-              </div>
-              <div className="card">
-                <h3>Comunidade</h3>
-                <p>Eventos, guildas e estrutura para histórias de longo prazo.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="sistemas" className="section section-alt">
-          <div className="container">
-            <h2 className="section-title">Sistemas</h2>
-            <p className="section-text">
-              Estrutura pronta para você ir expandindo com seus sistemas reais
-              (classes, profissões, economy, mobs, dungeons). Basta trocar o texto.
-            </p>
-
-            <div className="grid-2">
-              <div className="card">
-                <h3>Economia & Profissões</h3>
-                <p>
-                  Cadeia produtiva (coleta → refino → crafting → venda) com itens e
-                  receitas que fazem sentido no meta do servidor.
-                </p>
-              </div>
-              <div className="card">
-                <h3>Progressão & Raridade</h3>
-                <p>
-                  Itens com tiers (comum → raro → épico) e crafting que exige
-                  investimento real do player.
-                </p>
-              </div>
-            </div>
-
-            <div className="callout">
-              <div>
-                <h3>Quer ver as receitas?</h3>
-                <p>Abra a página dedicada com a organização do crafting.</p>
-              </div>
-              <Link className="btn btn-primary" to="/receitas">
-                Abrir Receitas & Crafting
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
-            <h2 className="section-title">Lore</h2>
-            <p className="section-text">
-              Adicione aqui a lore do reino, facções, mapas e introdução de temporada.
-              Se quiser, eu adapto a estrutura para múltiplas páginas: /lore, /regras, /wiki.
-            </p>
-          </div>
-        </section>
-      </main>
     </>
   );
 }

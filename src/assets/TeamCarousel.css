@@ -1,0 +1,270 @@
+/* --- TeamCarousel.css --- */
+
+/* 1. Importando a fonte Minecraft via CDN */
+@import url('https://fonts.cdnfonts.com/css/minecraft-5');
+
+/* Reset básico */
+.team-section * {
+  box-sizing: border-box;
+}
+
+/* Container Principal */
+.team-section {
+  background-color: #EBE0C7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 4px; /* Bordas menos arredondadas combinam mais com Minecraft */
+  
+  margin: 60px auto;
+  padding: 50px;
+  max-width: 1100px;
+  width: 90%;
+  
+  /* APLICANDO A FONTE AQUI */
+  font-family: 'Minecraft', 'Minecraftia', monospace; 
+  color: #333;
+  overflow: hidden;
+  
+  /* Fontes pixeladas ficam melhores com essa renderização */
+  image-rendering: pixelated; 
+  -webkit-font-smoothing: none;
+}
+
+.team-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* --- LADO ESQUERDO (TEXTO) --- */
+.team-info {
+  flex: 1;
+  max-width: 550px;
+  z-index: 2;
+}
+
+.team-header h2 {
+  font-size: 3rem; /* Aumentei um pouco pois a fonte Minecraft é pequena */
+  font-weight: normal; /* Fontes pixeladas não precisam de bold excessivo */
+  margin: 0;
+  color: #111;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1); /* Sombra dura estilo pixel */
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #555;
+  margin-top: 10px;
+  margin-bottom: 35px;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Identidade do Membro */
+.member-details {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.member-name {
+  font-size: 2.2rem;
+  font-weight: normal;
+  line-height: 1;
+  /* Sombra leve para destacar o nome */
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.member-role {
+  padding: 6px 10px;
+  border-radius: 4px; /* Borda quadrada */
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.15); /* Efeito 3D pixelado */
+  border: 2px solid rgba(0,0,0,0.1); /* Borda sutil interna */
+}
+
+.member-desc {
+  font-size: 1.2rem; /* Fonte Minecraft precisa ser maior para ler bem */
+  line-height: 1.6;
+  color: #444;
+  margin: 0;
+  text-align: justify; /* Fica legal em blocos de texto pixelados */
+}
+
+/* --- CONTROLES --- */
+.team-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px dashed rgba(0,0,0,0.1); /* Linha tracejada combina com craft */
+}
+
+.nav-arrow {
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 2px solid #333; /* Borda grossa estilo botão de GUI */
+  width: 45px;
+  height: 45px;
+  border-radius: 4px; /* Botão quadrado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  transition: all 0.1s; /* Transição rápida "snappy" */
+  font-family: 'Minecraft', monospace;
+  padding-bottom: 4px; /* Ajuste visual vertical */
+}
+
+.nav-arrow:hover {
+  background-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #333; /* Sombra sólida ao passar o mouse */
+}
+
+.nav-arrow:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.avatars-list {
+  display: flex;
+  gap: 12px;
+  padding: 5px;
+}
+
+.avatar-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px; /* Quadrado */
+  cursor: pointer;
+  filter: grayscale(100%) brightness(0.9);
+  opacity: 0.7;
+  transition: all 0.2s;
+  border: 2px solid #555;
+  background-color: rgba(0,0,0,0.1);
+  image-rendering: pixelated; /* Garante que o ícone da cabeça fique nítido */
+}
+
+.avatar-thumb:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  filter: grayscale(0%);
+}
+
+.avatar-thumb.active {
+  filter: grayscale(0%);
+  opacity: 1;
+  border-width: 3px;
+  /* A cor da borda virá do inline style no React */
+  transform: scale(1.2);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+/* --- LADO DIREITO (IMAGEM) --- */
+.team-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 350px; 
+}
+
+.character-render {
+  max-height: 600%;
+  max-width: 600%;
+  height: 130%;
+  width: 130%;
+  object-fit: contain;
+  /* Sombra dura pixelada no personagem */
+  filter: drop-shadow(8px 8px 0px rgba(0,0,0,0.2));
+  
+  animation: floatIn 0.5s steps(10) both; /* Steps dá um efeito frame-a-frame */
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- RESPONSIVIDADE --- */
+
+@media (max-width: 960px) {
+  .team-section {
+    padding: 30px;
+    margin: 30px auto;
+  }
+  
+  .team-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .team-info {
+    max-width: 100%;
+  }
+
+  .member-identity {
+    justify-content: center;
+  }
+  
+  .team-controls {
+    justify-content: center;
+    border-top: none;
+  }
+
+  .team-image-wrapper {
+    height: 300px;
+  }
+}
+
+@media (max-width: 500px) {
+  .team-section {
+    padding: 20px;
+    margin: 15px auto;
+    width: 95%;
+  }
+
+  .team-header h2 {
+    font-size: 2rem;
+  }
+
+  .member-name {
+    font-size: 1.8rem;
+  }
+
+  .member-desc {
+    font-size: 1rem;
+    text-align: center; /* No mobile fica melhor centralizado */
+  }
+  
+  .team-image-wrapper {
+    height: 220px;
+    margin-bottom: 10px;
+  }
+  
+  .avatars-list {
+    gap: 8px;
+  }
+  
+  .avatar-thumb {
+    width: 40px;
+    height: 40px;
+  }
+}

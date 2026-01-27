@@ -1,0 +1,95 @@
+/* Layout Geral da Página */
+.post-page {
+    padding-top: 40px; /* Espaço após a Navbar */
+    padding-bottom: 80px;
+    color: #e0e0e0;
+}
+
+/* Link de Voltar */
+.back-link {
+    display: inline-block;
+    color: #aaa;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 30px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #FFA500; /* Laranja no hover */
+}
+
+/* Cabeçalho (Título e Meta) */
+.article-header {
+    margin-bottom: 30px;
+    text-align: center; /* Títulos centralizados ficam elegantes em blogs */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-tag {
+    background-color: rgba(255, 165, 0, 0.15); /* Fundo laranja transparente */
+    color: #FFA500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.article-title {
+    font-size: 3rem; /* Título bem grande */
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    color: white;
+}
+
+.article-meta {
+    color: #888;
+    font-size: 1rem;
+}
+
+/* --- A IMAGEM EM CIMA --- */
+.article-banner-wrapper {
+    width: 80%;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra forte para destaque */
+}
+
+.article-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que preencha tudo sem distorcer */
+}
+
+/* Corpo do Texto */
+.article-content {
+    max-width: 800px; /* Texto mais estreito que a tela facilita a leitura */
+    margin: 0 auto; /* Centraliza o bloco de texto */
+    font-size: 1.15rem;
+    line-height: 1.8; /* Espaçamento entre linhas para leitura confortável */
+    color: #d1d1d1;
+}
+
+/* Estilização básica de elementos dentro do post */
+.article-content h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+.article-content ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+}
+
+.article-content li {
+    margin-bottom: 10px;
+}
