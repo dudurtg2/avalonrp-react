@@ -11,31 +11,35 @@ import nucleobasicomecanico from "../assets/recipes/nucleobasicomecanico.png";
 import perola_alma from "../assets/recipes/perola_alma.png";
 import runas from "../assets/recipes/runas.png";
 import triturador from "../assets/recipes/triturador.png";
+import altainfusor from "../assets/recipes/altainfusor.png";
+import waystone from "../assets/recipes/waystone.png";
+import waystonemelhorada from "../assets/recipes/waystone_public.png";
+import key from "../assets/recipes/key.png";
 
 const DATA = [
   {
     category: "Maquinario Mágica",
     items: [
-     
+
       {
         name: "Central Logística",
         desc: "Organize seus itens automaticamente.",
         image: centrallogistica,
         imageAlt: "Receita: Central Logística",
       },
-      
+
       {
         name: "Extrator de Xarope",
         desc: "Extrai xarope de Bordo.",
         image: extrator,
         imageAlt: "Receita: Extrator de Xarope",
-      },{
+      }, {
         name: "Infusor Mágico",
         desc: "Infunde itens com propriedades mágicas.",
         image: infusor,
         imageAlt: "Receita: Infusor Mágico",
       },
-     
+
       {
         name: "Runas Mágicas",
         desc: "Runas.",
@@ -47,24 +51,36 @@ const DATA = [
         desc: "Triturador de minerios.",
         image: triturador,
         imageAlt: "Receita: Núcleo Mágico Logístico Básico",
+      },
+      {
+        name: "Pedra do Deslocamento",
+        desc: "Utilize para se deslocar pela ilha, porém somente você poderá usar.",
+        image: waystone,
+        imageAlt: "Receita: Pedra do Deslocamento",
+      },
+      {
+        name: "Pedra do Deslocamento Melhorada",
+        desc: "Utilize para se deslocar pela ilha, Custo de teleporte reduzido e publico.",
+        image: waystonemelhorada,
+        imageAlt: "Receita: Pedra do Deslocamento Melhorada",
       }
-    ] 
+    ]
     ,
-  },{
+  }, {
     category: "Itens Diversos",
     items: [
-      
+
       {
         name: "Núcleo Básico Descarregado",
         desc: "Item mágico.",
         image: nucleobasicodescarregado,
         imageAlt: "Receita: Núcleo Básico Descarregado",
-      },{
+      }, {
         name: "Núcleo Mágico Mecanico Básico",
         desc: "Item mágico mecânico.",
         image: nucleobasicomecanico,
         imageAlt: "Receita: Núcleo Mágico Mecanico Básico",
-      },{
+      }, {
         name: "Núcleo Mágico Logístico Básico",
         desc: "Item mágico logístico.",
         image: nucleobasicologistico,
@@ -76,9 +92,9 @@ const DATA = [
         image: perola_alma,
         imageAlt: "Receita: Pérola da Alma",
       }
-    ] 
+    ]
     ,
-  },{
+  }, {
     category: "Utilitários",
     items: [
       {
@@ -87,7 +103,7 @@ const DATA = [
         image: bolsaalma,
         imageAlt: "Receita: Bolsa das Almas",
       },
-    
+
       {
         name: "Controle sem fio Avançado",
         desc: "Acesse seus itens de forma remota.",
@@ -105,11 +121,20 @@ const DATA = [
         desc: "Acesse seus itens de forma remota.",
         image: controlecumon,
         imageAlt: "Receita: Controle sem fio Comum",
+      },
+      {
+        name: "Configurador de Báu",
+        desc: "De acesso ou deixe público seus báus.",
+        image: key,
+        imageAlt: "Receita: Configurador de Báu",
       }
-    ] 
+    ]
     ,
   },
-  
+
+
+
+
 ];
 
 export default function Recipes() {
@@ -120,7 +145,7 @@ export default function Recipes() {
           <h2 className="section-title" style={{ marginBottom: 8 }}>
             Catálogo de Receitas
           </h2>
-         
+
         </div>
 
         <div className="recipes">
@@ -146,9 +171,26 @@ export default function Recipes() {
                     ) : null}
                   </div>
                 ))}
+
+
               </div>
+
+
             </div>
           ))}
+          <div className="recipe-cat">
+            <div className="card">
+              <h4 style={{ marginTop: 0 }}>Estrutura do Infusor Mágico</h4>
+              <p style={{ marginBottom: 10 }}>Composta por uma base de 12 Runas Mágicas, 9 Pedras do Céu, 4 Blocos de Ferro e 4 tochas de redstone com o Infusor Mágico no centro da estrutura.</p>
+              <div className="recipe-img-wrap">
+                <img
+                  src={altainfusor}
+                  className="recipe-img-alt"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
